@@ -27,12 +27,20 @@ const Appointment = () => {
     }
 
     return (
-        <div className='appointment-box gap-2' >
-            <h4 className='m-0 font' >United Consulting International Limited<br />
-                We protect, educate and guide businesses for enduring excellence
-            </h4>
-            <div>
-                <Link onClick={() => { handleClose(); scrollToTop() }} to='/appointment' type="button" class="btn font btn-dark">Make Appointment</Link>
+        <div className='appointment_bg'>
+            <div className='container'>
+                <div className='row'>
+                    <div className='col-12'>
+                        <div className='appointment-box gap-2' >
+                            <h4 className='m-0 font' >United Consulting International Limited<br />
+                                We protect, educate and guide businesses for enduring excellence
+                            </h4>
+                            <div>
+                                <Link onClick={() => { handleClose(); scrollToTop() }} to='/appointment' type="button" class="btn font btn-dark">Make Appointment</Link>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     )

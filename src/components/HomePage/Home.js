@@ -34,7 +34,6 @@ const Home = () => {
       <ServiceCard />
       <VideoSection />
       <OurTeam />
-      <Link onClick={() => { handleClose(); scrollToTop() }} to='/contactUs' class="request_call text-white btn py-1 rounded-1">Request a callback</Link>
       <Add />
     </div>
   )

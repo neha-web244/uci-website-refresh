@@ -14,9 +14,9 @@ import { Link } from 'react-router-dom';
 const PrincipleDPA = () => {
     return (
        <div>
-         <div className="container-fluid my-6" >
+         <div className="container my-6" >
             <h1 className="font text-center" >Our work ensures compliance with the 8 standards of the DPA</h1>
-            <div className="d-flex flex-wrap my-5 justify-content-center gap-3" >
+            <div className="d-flex flex-wrap my-5 justify-content-lg-between justify-content-between justify-content-md-center gap-3" >
                 <Link className="principle_card  text-center" data-bs-toggle="modal" data-bs-target="#modalFairness">
                     <div className="principle-icon mx-auto my-3" >
                         <GoLaw className='icon' />

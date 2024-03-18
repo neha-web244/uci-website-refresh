@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import logo from '../assets/UCI-white.png'
+import logo from '../assets/uci-logo-main.png'
 import { NavLink } from 'react-router-dom'
 import { FaFacebookF } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
@@ -39,13 +39,14 @@ const Footer = () => {
     }
     return (
         <div   >
-            <div class="pg-footer" >
-                <div class="footer" >
-                    <svg class="footer-wave-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" preserveAspectRatio="none">
-                        <path class="footer-wave-path" d="M851.8,100c125,0,288.3-45,348.2-64V0H0v44c3.7-1,7.3-1.9,11-2.9C80.7,22,151.7,10.8,223.5,6.3C276.7,2.9,330,4,383,9.8 c52.2,5.7,103.3,16.2,153.4,32.8C623.9,71.3,726.8,100,851.8,100z"></path>
+            <div className="pg-footer" >
+                <div className="footer" >
+                    <svg className="footer-wave-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" preserveAspectRatio="none">
+                        <path className="footer-wave-path" d="M851.8,100c125,0,288.3-45,348.2-64V0H0v44c3.7-1,7.3-1.9,11-2.9C80.7,22,151.7,10.8,223.5,6.3C276.7,2.9,330,4,383,9.8 c52.2,5.7,103.3,16.2,153.4,32.8C623.9,71.3,726.8,100,851.8,100z"></path>
                     </svg>
-                    <div className="row px-0 m-0 mt-5 gap-4 gap-lg-0" >
-                        <div className="col-lg-4" >
+                    <div className="container">
+                    <div className="row mt-5" >
+                        <div className="col-lg-4 col-md-4 col-xxl-4" >
                             <img src={logo} className="footer-logo" />
                             <div className='footer-contact-details' >
                                 <p className="logo-text " >United Consulting International LTD.</p>
@@ -65,7 +66,7 @@ const Footer = () => {
                                 </Link>
                             </div>
                         </div>
-                        <div className='col-lg-3'>
+                        <div className='col-lg-3 col-md-3 col-xxl-4'>
                             <h3 className='font' >Quick Links</h3>
                             <ul className="footer-list" >
                                 <li  onClick={() => { handleClose(); scrollToTop() }}><Link to='/' className='li_footer'><MdOutlineKeyboardDoubleArrowRight className="arrow" />Home</Link></li>
@@ -77,7 +78,7 @@ const Footer = () => {
                                 <li onClick={() => { handleClose(); scrollToTop() }}><Link to='/privacy' className='li_footer' ><MdOutlineKeyboardDoubleArrowRight className="arrow" />Privacy Policy</Link></li>
                             </ul>
                         </div>
-                        <div className="col-lg-5" >
+                        <div className="col-lg-5 col-md-5 col-xxl-4" >
                             <h3 className='font' >Services</h3>
                             <ul className="footer-list" >
                                 {/* <li><NavLink><MdOutlineKeyboardDoubleArrowRight className="arrow" />Initial Data-privacy Program Implementaton (IDPI)</NavLink></li>
@@ -107,6 +108,7 @@ const Footer = () => {
                             </div>
 
                         </div> */}
+                    </div>
                     </div>
                     <div className="copyright text-center" >
                         <p>©2024. | United Consulting International Limited | All rights reserved.</p>

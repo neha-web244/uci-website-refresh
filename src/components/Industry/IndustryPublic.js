@@ -3,7 +3,7 @@ import img1 from '../../assets/ind-4.png';
 
 const IndustryPublic = () => {
     return (
-        <div>
+        <div className='min-height_tab'> 
             <div className='industry_slider'>
                 <div className='container'>
                     <div className='row'>

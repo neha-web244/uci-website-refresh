@@ -41,8 +41,10 @@ const VideoSection = () => {
                   className='video-responsive'
                   id='bannerVideo'
                   controls
+                  playsInline
                   onPlay={() => setPlaying(true)}
                   onPause={handleVideoPause}
+                  
                 >
                   <source src={video1} type='video/mp4' />
                 </video>
