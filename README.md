@@ -17,19 +17,19 @@ Before you begin, ensure you have met the following requirements:
 
 1. Clone the repository to your local machine:
 
-``bash
+``
 git clone https://github.com/development-shrinkcom/uci.git
 ``
 
 2. Navigate to the project directory:
 
-``bash
+``
 cd your-repo-name
 ``
 
 3. Install dependencies using npm:
 
-``bash
+``
 npm install
 ``
 
@@ -37,7 +37,7 @@ npm install
 
 To run the application locally, use the following command:
 
-``bash
+``
 npm start
 ``
 This will start a local development server and open the application in your default web browser.
@@ -47,7 +47,7 @@ This will start a local development server and open the application in your defa
 
 To build the application for production, use the following command:
 
-``bash
+``
 npm run build
 ``
 This will create an optimized production build in the `build` directory.
