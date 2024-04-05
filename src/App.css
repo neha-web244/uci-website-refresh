@@ -2188,3 +2188,7 @@ input#\:r1\: {
 .text_justify{
   text-align: justify;
 }
+.iframe_video{
+  width: 100%;
+  height: 400px;
+}

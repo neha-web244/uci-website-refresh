@@ -200,7 +200,7 @@ const Index = () => {
                                             </div>
                                         </div>
                                         <div className='col-12'>
-                                            <Link type="button" class="mb-3 mt-2 text-white btn btn-warning px-4" data-bs-toggle="modal" data-bs-target="#skrillModal">Book</Link>
+                                            <Link type="button" class="mb-3 mt-2 text-white btn btn-warning px-4">Book</Link>
                                         </div>
                                     </div>
                                 </div>
@@ -209,7 +209,7 @@ const Index = () => {
                     </div>
                 </div>
             </div>
-            <div class="modal fade " data-bs-backdrop="static" id="skrillModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            {/* <div class="modal fade " data-bs-backdrop="static" id="skrillModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -250,12 +250,11 @@ const Index = () => {
                             )}
                         </div>
                         <div class="modal-footer">
-                            {/* <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> */}
                             <button type="button" class="btn btn-warning text-white" data-bs-dismiss="modal">Pay</button>
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> */}
         </div>
     )
 }
