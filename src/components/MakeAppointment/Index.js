@@ -1,262 +1,160 @@
-import React, { useState } from 'react'
-// import car1 from '../../assets/assets/images/home_images/home_grid1.png'
-import { BsCreditCardFill } from "react-icons/bs";
-// import googlePay from '../../assets/assets/images/social_icons/google_pay.png'
-// import cod from '../../assets/assets/images/social_icons/cod.png'
-import skrill from '../../assets/skrill_logo.png'
-// import TextInput from '../fields/TextInput';
-import { Link } from 'react-router-dom';
-import { MdDoubleArrow, MdPersonOutline } from 'react-icons/md';
-import { Checkbox, FormControl, FormControlLabel, FormGroup, Radio, RadioGroup, TextField } from '@mui/material';
-import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
-import { AdapterDayjs } from '@mui/x-date-pickers-pro/AdapterDayjs';
-import { FaPaypal } from "react-icons/fa6";
-import { IoIosCard } from "react-icons/io";
-
-import { FaGoogle } from "react-icons/fa";
+import React, { useState } from 'react';
+import Swal from 'sweetalert2';
 
 const Index = () => {
+    const [formData, setFormData] = useState({
+        fullName: '',
+        email: '',
+        phoneNumber: '',
+        date: '',
+        consultationChecked: false
+    });
+    const [errors, setErrors] = useState({});
 
-    const [checked, setChecked] = useState(false);
-
-
-
-    const [inputField, setInputField] = useState({
-        payment: 'Card'
-    })
-
-    const handleChange = (event) => {
-        setChecked(event.target.checked);
+    const handleChange = (e) => {
+        const { name, value, type, checked } = e.target;
+        setFormData(prevState => ({
+            ...prevState,
+            [name]: type === 'checkbox' ? checked : value
+        }));
     };
 
+    const formatDate = (date) => {
+        const parts = date.split('-');
+        return `${parts[1]}/${parts[2]}/${parts[0]}`;
+    };
 
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        const validationErrors = validateForm();
+        if (Object.keys(validationErrors).length === 0 && formData.consultationChecked) {
+            try {
+                const response = await fetch('https://development81.shrinkcom.com/smtp_mailsss/send-mail-uci.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        type: 'appointment',
+                        name: formData.fullName,
+                        email: formData.email,
+                        phone: formData.phoneNumber,
+                        date: formatDate(formData.date) 
+                    })
+                });
+                if (response.status) {
+                    Swal.fire({
+                        text: 'Appointment booked successfully',
+                        icon: 'success',
+                        confirmButtonText: 'Yes',
+                        confirmButtonColor: '#e8b923',
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.reload();
+                        }
+                    });
+                } else {
+                    console.error('Failed to book appointment');
+                }
+            } catch (error) {
+                console.error('Error occurred while booking appointment:', error);
+            }
+        } else {
+            setErrors(validationErrors);
+        }
+    };
 
-    console.log(checked, "kkkk")
-
-    const inputsHandler = (e) => {
-        setInputField({ ...inputField, [e.target.name]: e.target.value })
-    }
-
-
-    const [isChecked, setIsChecked] = useState(false);
-
-    const handleCheckboxChange = (event) => {
-        setIsChecked(event.target.checked);
+    const validateForm = () => {
+        const errors = {};
+        if (!formData.fullName.trim()) {
+            errors.fullName = 'Name is required';
+        }
+        if (!formData.email.trim()) {
+            errors.email = 'Email is required';
+        } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+            errors.email = 'Invalid email address';
+        }
+        if (!formData.phoneNumber.trim()) {
+            errors.phoneNumber = 'Phone number is required';
+        } else if (!/^\d{10}$/.test(formData.phoneNumber)) {
+            errors.phoneNumber = 'Phone number must be 10 digits';
+        }
+        if (!formData.date) {
+            errors.date = 'Date is required';
+        }   
+        if (!formData.consultationChecked) {
+            errors.consultationChecked = 'Please check the box to book the consultation';
+        }
+        return errors;
     };
 
     return (
         <div className='container py-5' >
-            {/* <h2 className='font accentColor mt-2 mb-4' ><MdDoubleArrow />Payment Method</h2> */}
-            {/* <div className='row' >
-                <div className='col-md-7 pe-md-5 mb-4' >
-                    <div className='card_ap card h-100 card_shodow1 '>
-                        <div className='card-body'>
-                            <div className='row'>
-                                <div className='col-12'>
-                                    <div class="mb-3 appointment">
-                                        <label for="Name" className="form-label"> Name</label>
-                                        <input type="text" className="form-control form-control" id="fullName" placeholder='Enter Name' />
-                                    </div>
-                                    <div className="mb-3 appointment">
-                                        <label for="email" className="form-label">Email</label>
-                                        <input type="email" className="form-control" id="email" placeholder='Enter Email' />
-                                    </div>
-                                    <div className="mb-3 appointment">
-                                        <label for="phone" className="form-label">Phone</label>
-                                        <input type="number" className="form-control" id="number" placeholder='1234567890' />
-                                    </div>
-                                </div>
-                                <div className='mb-3 appointment'>
-                                    <label for="date" className="form-label">Date</label>
-                                    <LocalizationProvider dateAdapter={AdapterDayjs} >
-                                        <DatePicker className='form-control date_input' />
-                                    </LocalizationProvider>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div className='col-md-5 mb-4' >
-                    <div class="card h-100 card_shodow1 ">
-                        <div class="card-header bg_data_ul  border-0">
-                            <h3 className='font' >Payment </h3>
-                        </div>
-                        <div class="card-body">
-                            <div class="row mb-0">
-                                <dd class="col-sm-8">Per appointment charge</dd>
-                                <dd class="col-sm-4 text-end">$60</dd>
-                                <div className='my-3'>
-                                    <FormGroup>
-                                        <FormControlLabel control={<Checkbox
-                                            checked={checked}
-                                            onChange={handleChange}
-
-
-                                        />} label="Book 1 hour free session" />
-                                    </FormGroup>
-                                </div>
-                                {checked ? null :
-                                    <>
-                                        <h5 className='text-secondary ms-2 mt-4' >Payment Method</h5>
-
-                                        <div onChange={inputsHandler} >
-                                            <div>
-                                                <div className='d-flex my-2 flex-row card px-4 py-2 justify-content-between align-items-center'>
-                                                    <div>
-                                                        <label htmlFor='paypal'>
-                                                            <FaPaypal className="icon_payment" />
-                                                            Skrill
-                                                        </label>
-                                                    </div>
-                                                    <div>
-                                                        <input
-                                                            type="checkbox"
-                                                            className="form-check-input"
-                                                            id='paypal'
-                                                            value="Paypal"
-                                                            name="payment"
-                                                            onChange={handleCheckboxChange}
-                                                        />
-                                                    </div>
-                                                </div>
-                                                {isChecked && (
-                                                    <div className='my-3'>
-                                                        <div className=' mb-3'>
-                                                            <TextField
-                                                                id="paypalEmail"
-                                                                label="Enter Your Email Id"
-                                                                variant="filled"
-                                                                sx={{ width: "100%" }}
-                                                                className='input_payment'
-                                                            />
-                                                        </div>
-                                                    </div>
-                                                )}
-                                            </div>
-                                        </div>
-                                    </>
-                                }
-                    <div>
-                        <Link type="button" class="mb-3 mt-1 text-white btn btn-warning px-4">Book</Link>
-                    </div>
-                            </div>
-                           
-                        </div>
-                    </div>
-                    
-                </div>
-            </div> */}
             <div className='row'>
                 <div className='col-12'>
-                    <div className='card card_shodow1 '>
-                        <h3 className='font card-header  border-0  text-center bg_data_ul' >Details </h3>
+                    <div className='card card_shadow1 '>
+                        <h3 className='font card-header border-0 text-center bg_data_ul'>Details</h3>
                         <div className='card-body'>
-                            <div className='row'>
-                                <div className='col-md-6 mb-4'>
-                                    <div class=" appointment">
-                                        <label for="Name" className="form-label"> Name</label>
-                                        <input type="text" className="form-control form-control" id="fullName" placeholder='Enter Name' />
+                            <form onSubmit={handleSubmit}>
+                                <div className='row'>
+                                    <div className='col-md-6 mb-4'>
+                                        <div className="appointment">
+                                            <label htmlFor="fullName" className="form-label">Name</label>
+                                            <input type="text" className="form-control" id="fullName" name="fullName" placeholder='Enter Name' value={formData.fullName} onChange={handleChange} />
+                                            {errors.fullName && <span className="text-danger">{errors.fullName}</span>}
+                                        </div>
                                     </div>
-                                </div>
-                                <div className='col-md-6 mb-4'>
-                                    <div className=" appointment">
-                                        <label for="email" className="form-label">Email</label>
-                                        <input type="email" className="form-control" id="email" placeholder='Enter Email' />
+                                    <div className='col-md-6 mb-4'>
+                                        <div className="appointment">
+                                            <label htmlFor="email" className="form-label">Email</label>
+                                            <input type="email" className="form-control" id="email" name="email" placeholder='Enter Email' value={formData.email} onChange={handleChange} />
+                                            {errors.email && <span className="text-danger">{errors.email}</span>}
+                                        </div>
                                     </div>
-                                </div>
-                                <div className='col-md-6 mb-4'>
-                                    <div className=" appointment">
-                                        <label for="phone" className="form-label">Phone</label>
-                                        <input type="number" className="form-control" id="number" placeholder='1234567890' />
+                                    <div className='col-md-6 mb-4'>
+                                        <div className="appointment">
+                                            <label htmlFor="phoneNumber" className="form-label">Phone</label>
+                                            <input type="tel" className="form-control" id="phoneNumber" name="phoneNumber" placeholder='1234567890' value={formData.phoneNumber} onChange={handleChange} />
+                                            {errors.phoneNumber && <span className="text-danger">{errors.phoneNumber}</span>}
+                                        </div>
                                     </div>
-                                </div>
-                                <div className='col-md-6 mb-4'>
-                                    <div className=' appointment'>
-                                        <label for="date" className="form-label">Date</label>
-                                        {/* <LocalizationProvider dateAdapter={AdapterDayjs} >
-                                            <DatePicker className='form-control date_input' />
-                                        </LocalizationProvider> */}
-                                        <input type="date" className='form-control' />
+                                    <div className='col-md-6 mb-4'>
+                                        <div className='appointment'>
+                                            <label htmlFor="date" className="form-label">Date</label>
+                                            <input type="date" className='form-control' id="date" name="date" value={formData.date} onChange={handleChange} />
+                                            {errors.date && <span className="text-danger">{errors.date}</span>}
+                                        </div>
                                     </div>
-                                </div>
-                                <div className='col-12 mt-3'>
-                                    {/* <h3 className='font mb-3' >Payment </h3> */}
-                                    <div className='row'>
-                                        {/* <dd class="col-8 mb-3">Per appointment charge</dd>
-                                        <dd class="col-4 mb-3 text-end">$60</dd> */}
-                                        <div className='col-12'>
-                                            <div className="form-check mb-3">
-                                                <input
-                                                    className="form-check-input input_check"
-                                                    type="checkbox"
-                                                    value=""
-                                                    id="flexCheckDefault"
-                                                    onChange={handleChange}
-                                                />
-                                                <label className="form-check-label" htmlFor="flexCheckDefault">
-                                                    Book your one hour consultation
-                                                </label>
+                                    <div className='col-12 mt-3'>
+                                        <div className='row'>
+                                            <div className='col-12'>
+                                                <div className="form-check mb-3">
+                                                    <input
+                                                        className="form-check-input"
+                                                        type="checkbox"
+                                                        id="consultationChecked"
+                                                        name="consultationChecked"
+                                                        checked={formData.consultationChecked}
+                                                        onChange={handleChange}
+                                                    />
+                                                    <label className="form-check-label" htmlFor="consultationChecked">
+                                                        Book your one hour consultation
+                                                    </label>
+                                                    {errors.consultationChecked && <span className="text-danger">{errors.consultationChecked}</span>}
+                                                </div>
+                                            </div>
+                                            <div className='col-12'>
+                                                <button type="submit" className="mb-3 mt-2 text-white btn btn-warning px-4">Book</button>
                                             </div>
                                         </div>
-                                        <div className='col-12'>
-                                            <Link type="button" class="mb-3 mt-2 text-white btn btn-warning px-4">Book</Link>
-                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            </form>
                         </div>
                     </div>
                 </div>
             </div>
-            {/* <div class="modal fade " data-bs-backdrop="static" id="skrillModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h1 class="modal-title fs-5" id="exampleModalLabel">Payment </h1>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <div className='d-flex my-2 flex-row card px-4 py-2 justify-content-between align-items-center'>
-                                <div>
-                                    <label htmlFor='' className='d-flex align-items-center gap-2'>
-                                      <img src={skrill}  className=' img-skrill'/>
-                                       <span> Skrill</span>
-                                    </label>
-                                </div>
-                                <div>
-                                    <input
-                                        type="checkbox"
-                                        className="form-check-input"
-                                      
-                                        value=""
-                                        name=""
-                                        onChange={handleCheckboxChange}
-                                    />
-                                </div>
-                            </div>
-                            {isChecked && (
-                                <div className='my-3'>
-                                    <div className=' mb-3'>
-
-                                        <TextField
-                                            id="paypalEmail"
-                                            placeholder="Enter Your Email Id"
-                                            variant="filled"
-                                            sx={{ width: "100%" }}
-                                        />
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-warning text-white" data-bs-dismiss="modal">Pay</button>
-                        </div>
-                    </div>
-                </div>
-            </div> */}
         </div>
     )
 }
-
-export default Index
+export default Index;

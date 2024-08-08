@@ -115,7 +115,7 @@ const Footer = () => {
                     </div>
                 </div>
             </div>
-            <ChatWindow />
+            {/* <ChatWindow /> */}
         </div>
     )
 }
