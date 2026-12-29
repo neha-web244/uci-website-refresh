@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-
+import advisoryBanner from "../../assets/data-privacy-background.png";
 const OfficerServices = () => {
     const [show, setShow] = useState(false);
     const handleClose = () => {
@@ -12,9 +12,20 @@ const OfficerServices = () => {
     };
     return (
         <div>
-            <div className="background-service-home">
-                <h1 className="text-center container-xxl mb-0 f4rem service_slider_head">The Outsourced Data Protection Officer services</h1>
-            </div>
+              <section
+    className="background_blog"
+    aria-labelledby="advisory-heading"
+    style={{ backgroundImage: `url(${advisoryBanner})` }}
+>
+    <div className="container blog_slider_head text-center">
+
+        <h1 id="advisory-heading" className="accent">
+            The Outsourced Data Protection Officer services
+        </h1>
+
+    </div>
+</section>
+            
             <div className='container py-5'>
                <div className='row'>
                <div className='col-md-8 mb-4'>

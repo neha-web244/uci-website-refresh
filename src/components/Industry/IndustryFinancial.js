@@ -1,29 +1,23 @@
 import React from 'react'
 import img1 from '../../assets/ind-6.png';
+import charitiesBanner from "../../assets/industries-jamaica-panorama.png";
 
 const IndustryFinancial = () => {
     return (
         <div className='min-height_tab'>
-            <div className='industry_slider'>
-                <div className='container'>
-                    <div className='row'>
+            <section
+    className="background_blog"
+    aria-labelledby="charities-heading"
+    style={{ backgroundImage: `url(${charitiesBanner})` }}
+>
+    <div className="container blog_slider_head text-center">
 
-                        <div className='col-12'>
-                            <h1 className="fs5-3 accent mb-0 blog_slider_head text-center text-white">Financial</h1>
+        <h1 id="charities-heading" className="accent">
+            Financial
+        </h1>
 
-                        </div>
-                    </div>
-                </div>
-                <svg id="opt_5" data-name="opt 5" xmlns="http://www.w3.org/2000/svg" width="100%" height="64" viewBox="0 0 1366 64" preserveAspectRatio="none" className='svg_slider'>
-                    <defs>
-                        <style>{`.cls-1{fill:currentColor;fill-rule:evenodd;}`}</style>
-                    </defs>
-                    <g id="Wave-7">
-                        <path id="Rectangle" className="cls-1" d="M0,61.49C623,61.49,699,13.1117,1366,0V64H0Z"></path>
-                    </g>
-                </svg>
-
-            </div>
+    </div>
+</section>
             <div className='container py-5'>
                 
                 <div className='row'>

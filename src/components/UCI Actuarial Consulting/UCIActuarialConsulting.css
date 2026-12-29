@@ -1,0 +1,257 @@
+/* ==========================================
+   UCI ACTUARIAL CONSULTING PAGE
+========================================== */
+
+.uci-actuarial-page {
+    --actuarial-navy: #12161b;
+    --actuarial-blue: #dce4ee;
+    --actuarial-text: #25364d;
+    --actuarial-border: #dbe2ea;
+
+    background: var(--white, #ffffff);
+    color: var(--actuarial-text);
+}
+
+/* SUBSIDIARY BRAND HEADER */
+
+.uci-actuarial-page .uci-actuarial-brand {
+    background: var(--actuarial-navy);
+    color: #ffffff;
+    padding: clamp(34px, 5vw, 34px) 0;
+}
+
+
+
+
+.uci-actuarial-page .uci-actuarial-brand h1 {
+    color: #ffffff;
+    margin: 0 0 10px;
+}
+
+.uci-actuarial-page .uci-actuarial-endorsement {
+    color: #020202;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* HERO SECTION */
+
+.uci-actuarial-page .uci-actuarial-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 260px;
+    overflow: hidden;
+    background: linear-gradient(
+        110deg,
+        #000000,
+        var(--actuarial-blue)
+    );
+}
+
+.uci-actuarial-page .uci-actuarial-hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.uci-actuarial-page .uci-actuarial-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        rgba(233, 240, 247, 0.98) 0%,
+        rgba(233, 240, 247, 0.92) 42%,
+        rgba(233, 240, 247, 0.40) 80%,
+        rgba(233, 240, 247, 0.20) 100%
+    );
+}
+
+.uci-actuarial-page .uci-actuarial-hero-content {
+    position: relative;
+    padding-top: 45px;
+    padding-bottom: 45px;
+}
+
+.uci-actuarial-page .uci-actuarial-hero-content h2 {
+    max-width: 620px;
+    color: var(--actuarial-navy);
+    margin: 0;
+}
+
+/* SERVICES SECTION */
+
+.uci-actuarial-page .uci-actuarial-services {
+    padding: var(--section-spacing, 64px) 0;
+    background: #ffffff;
+}
+
+.uci-actuarial-page .uci-actuarial-intro {
+    margin: 0 0 32px;
+    color: #344357;
+    font-size: var(--body-size, 15px);
+    line-height: var(--body-line-height, 1.65);
+    text-align: left;
+}
+
+.uci-actuarial-page .uci-actuarial-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* SERVICE CARDS */
+
+.uci-actuarial-page .uci-actuarial-card {
+    min-width: 0;
+    padding: clamp(22px, 3vw, 32px);
+    border: 1px solid var(--actuarial-border);
+    border-top: 3px solid var(--actuarial-navy);
+    background: #f7f9fc;
+}
+
+.uci-actuarial-page .uci-actuarial-card h3 {
+    color: var(--actuarial-navy);
+    margin: 0 0 18px;
+}
+
+.uci-actuarial-page .uci-actuarial-card h4 {
+    color: var(--actuarial-text);
+    margin: 0 0 12px;
+}
+
+/* SERVICES LIST */
+
+.uci-actuarial-page .uci-actuarial-list,
+.uci-actuarial-page .uci-actuarial-sublist {
+    margin: 0;
+    padding-left: 22px;
+    color: var(--actuarial-text);
+    font-size: var(--body-size, 15px);
+    line-height: var(--body-line-height, 1.65);
+}
+
+.uci-actuarial-page .uci-actuarial-list {
+    list-style: disc;
+}
+
+.uci-actuarial-page .uci-actuarial-sublist {
+    list-style: circle;
+    margin-top: 8px;
+}
+
+.uci-actuarial-page .uci-actuarial-list li,
+.uci-actuarial-page .uci-actuarial-sublist li {
+    margin-bottom: 9px;
+    overflow-wrap: anywhere;
+}
+
+.uci-actuarial-page .uci-actuarial-list li:last-child,
+.uci-actuarial-page .uci-actuarial-sublist li:last-child {
+    margin-bottom: 0;
+}
+
+/* CREDIT RISK MANAGEMENT */
+
+.uci-actuarial-page .uci-actuarial-crm {
+    grid-column: 1 / -1;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .uci-actuarial-page .uci-actuarial-brand {
+        padding: 30px 0;
+    }
+
+    .uci-actuarial-page .uci-actuarial-endorsement {
+        font-size: 13px;
+    }
+
+    .uci-actuarial-page .uci-actuarial-hero {
+        min-height: 190px;
+    }
+
+    .uci-actuarial-page .uci-actuarial-hero::before {
+        background: rgba(233, 240, 247, 0.83);
+    }
+
+    .uci-actuarial-page .uci-actuarial-hero-content {
+        padding-top: 32px;
+        padding-bottom: 32px;
+    }
+
+    .uci-actuarial-page .uci-actuarial-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .uci-actuarial-page .uci-actuarial-crm {
+        grid-column: auto;
+    }
+
+    .uci-actuarial-page .uci-actuarial-intro {
+        margin-bottom: 22px;
+    }
+
+}
+.uci-actuarial-hero {
+  background-size: cover !important;
+  background-position: center top;
+  background-repeat: no-repeat;
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+}
+
+.uci-actuarial-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.uci-actuarial-hero-content h2 {
+  color: #19283f;
+  max-width: 520px;
+  margin: 0;
+}
+/* Actuarial Brand Header */
+
+.uci-actuarial-page .uci-actuarial-brand {
+    background: #ffffff !important;
+    padding: 25px 0;
+    text-align: center;
+}
+
+.uci-actuarial-page .uci-actuarial-logo {
+    display: block;
+    width: 260px;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+.uci-actuarial-page .uci-actuarial-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-position: center center;
+}
+.uci-actuarial-page .uci-actuarial-services {
+    padding-top: 30px !important;
+}

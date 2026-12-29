@@ -1,0 +1,792 @@
+
+/* ========================================
+   UCI BLOG - SHARED DESIGN
+   Typography and colours controlled by app.css
+======================================== */
+
+.uci-blog-page,
+.uci-blog-detail {
+    color: var(--black);
+    background: var(--white);
+}
+
+.uci-blog-section {
+    padding: var(--section-spacing) 0;
+}
+
+/* ========================================
+   CATEGORY FILTERS
+======================================== */
+
+.uci-blog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #e7e7e7;
+    margin-bottom: 24px;
+}
+
+.uci-blog-filter {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid #dddddd;
+    background: var(--white);
+    border-radius: var(--button-radius);
+    color: var(--black) !important;
+    font-family: inherit;
+    text-decoration: none !important;
+    transition: background-color 0.25s ease,
+                border-color 0.25s ease,
+                color 0.25s ease;
+    text-align: center;
+}
+
+.uci-blog-filter:hover {
+    border-color: var(--accent);
+    color: var(--black) !important;
+    background: #fff9e5;
+}
+
+.uci-blog-filter.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--black) !important;
+}
+
+/* ========================================
+   RESULTS COUNT
+======================================== */
+
+.uci-blog-results {
+    margin: 0 0 22px;
+    opacity: 0.7;
+}
+
+/* ========================================
+   BLOG LIST
+======================================== */
+
+.uci-blog-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.uci-blog-list-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    padding: 0 0 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.uci-blog-list-item:last-child {
+    margin-bottom: 0;
+}
+
+/* ========================================
+   BLOG THUMBNAIL
+======================================== */
+
+.uci-blog-list-image-link {
+    display: block;
+    flex: 0 0 170px;
+    width: 170px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #f4f4f4;
+}
+
+.uci-blog-list-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.uci-blog-list-item:hover .uci-blog-list-image {
+    transform: scale(1.04);
+}
+
+/* ========================================
+   BLOG CONTENT
+   Fonts and heading sizes from app.css
+======================================== */
+
+.uci-blog-list-content {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Uses global H2 typography */
+
+.uci-blog-list-title {
+    margin: 7px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.uci-blog-list-title a {
+    color: inherit !important;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    text-decoration: none !important;
+    transition: color 0.25s ease;
+}
+
+.uci-blog-list-title a:hover {
+    color: var(--accent) !important;
+}
+
+/* Description uses global body typography */
+
+.uci-blog-list-description {
+    margin: 0 0 12px;
+    opacity: 0.7;
+    line-height: var(--body-line-height);
+}
+
+/* ========================================
+   CATEGORIES AND DATES
+======================================== */
+
+.uci-blog-categories {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+.uci-blog-category {
+    display: inline-flex;
+    align-items: center;
+    background: transparent;
+    color: var(--accent) !important;
+    padding: 3px 0;
+    letter-spacing: 1.2px;
+    text-decoration: none !important;
+    transition: opacity 0.25s ease;
+}
+
+.uci-blog-category:hover {
+    opacity: 0.7;
+    color: var(--accent) !important;
+}
+
+.uci-blog-date {
+    display: block;
+    margin-top: 7px;
+    line-height: var(--body-line-height);
+    opacity: 0.65;
+}
+
+/* ========================================
+   READ MORE
+======================================== */
+
+.uci-blog-list-read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent) !important;
+    font-family: inherit;
+    text-decoration: none !important;
+    transition: gap 0.25s ease,
+                opacity 0.25s ease;
+}
+
+.uci-blog-list-read-more:hover {
+    gap: 13px;
+    opacity: 0.7;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.uci-blog-page a:focus-visible,
+.uci-blog-detail a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   BLOG DETAIL - BREADCRUMB
+======================================== */
+
+.uci-blog-breadcrumb-wrapper {
+    background: #f6f6f6;
+    border-bottom: 1px solid #e7e7e7;
+    padding: 17px 0;
+}
+
+.uci-blog-detail .uci-blog-breadcrumb {
+    position: static;
+    background: transparent;
+    display: block;
+    padding: 0;
+    z-index: auto;
+}
+
+.uci-blog-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    line-height: var(--body-line-height);
+}
+
+.uci-blog-breadcrumb li {
+    overflow-wrap: anywhere;
+}
+
+.uci-blog-breadcrumb a {
+    color: var(--accent) !important;
+}
+
+.uci-blog-breadcrumb a:hover {
+    text-decoration: underline !important;
+}
+
+/* ========================================
+   BLOG DETAIL - ARTICLE
+======================================== */
+
+.uci-blog-article {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--section-spacing) 0;
+}
+
+.uci-blog-article-header {
+    margin-bottom: 30px;
+}
+
+.uci-blog-article-title {
+    margin: 18px 0;
+    overflow-wrap: break-word;
+}
+
+.uci-blog-article .uci-blog-date {
+    margin-top: 16px;
+}
+
+/* Featured Image */
+
+.uci-blog-featured-image {
+    margin: 0 0 35px;
+}
+
+.uci-blog-featured-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+/* ========================================
+   ARTICLE BODY
+======================================== */
+
+.uci-blog-article-content {
+    font-size: var(--body-size);
+    line-height: var(--body-line-height);
+    overflow-wrap: break-word;
+}
+
+.uci-blog-article-content p {
+    margin: 0 0 20px;
+    line-height: inherit;
+}
+
+.uci-blog-article-content h2 {
+    margin: 38px 0 16px;
+}
+
+.uci-blog-article-content h3 {
+    margin: 28px 0 14px;
+}
+
+.uci-blog-article-content ul,
+.uci-blog-article-content ol {
+    padding-left: 24px;
+    margin: 0 0 25px;
+}
+
+.uci-blog-article-content li {
+    padding-left: 4px;
+    margin-bottom: 10px;
+}
+
+.uci-blog-article-content li::marker {
+    color: var(--accent);
+}
+
+.uci-blog-article-content blockquote {
+    margin: 28px 0;
+    background: #fff9e9;
+    border-left: 4px solid var(--accent);
+    padding: 22px 25px;
+    font-style: italic;
+}
+
+.uci-blog-article-footer {
+    padding-top: 30px;
+    border-top: 1px solid #e5e5e5;
+    margin-top: 40px;
+}
+
+.uci-blog-content-pending {
+    padding: 20px;
+    background: #f6f6f6;
+    border-left: 3px solid var(--accent);
+}
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.uci-blog-empty {
+    padding-block: 70px;
+    text-align: center;
+}
+
+.uci-blog-empty p {
+    margin: 16px 0 24px;
+}
+
+.uci-blog-empty a:not(.uci-blog-back-button) {
+    color: var(--accent) !important;
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 991px) {
+
+    .uci-blog-list-item {
+        gap: 20px;
+    }
+
+    .uci-blog-list-image-link {
+        flex-basis: 150px;
+        width: 150px;
+    }
+
+    .uci-blog-article {
+        max-width: 100%;
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 767px) {
+
+    .uci-blog-section {
+        padding: 40px 0;
+    }
+
+    .uci-blog-filters {
+        justify-content: flex-start;
+        gap: 8px;
+        padding-bottom: 20px;
+    }
+
+    .uci-blog-filter {
+        min-height: 38px;
+        padding: 8px 12px;
+    }
+
+    .uci-blog-list-item {
+        gap: 15px;
+        align-items: flex-start;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+
+    .uci-blog-list-image-link {
+        flex: 0 0 115px;
+        width: 115px;
+    }
+
+    .uci-blog-list-title {
+        margin: 5px 0;
+    }
+
+    .uci-blog-list-description {
+        line-height: 1.5;
+    }
+
+    .uci-blog-category {
+        letter-spacing: 0.8px;
+    }
+
+    .uci-blog-article {
+        padding: 35px 0 45px;
+    }
+
+    .uci-blog-article-header {
+        margin-bottom: 22px;
+    }
+
+    .uci-blog-featured-image {
+        margin-bottom: 25px;
+    }
+
+    .uci-blog-article-content h2 {
+        margin-top: 28px;
+    }
+}
+
+/* Small Mobile */
+
+@media (max-width: 380px) {
+
+    .uci-blog-list-item {
+        gap: 12px;
+    }
+
+    .uci-blog-list-image-link {
+        flex-basis: 95px;
+        width: 95px;
+    }
+}
+
+/* ========================================
+   REDUCE MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .uci-blog-list-image,
+    .uci-blog-filter,
+    .uci-blog-category,
+    .uci-blog-list-read-more {
+        transition: none;
+    }
+
+    .uci-blog-list-item:hover .uci-blog-list-image {
+        transform: none;
+    }
+}
+/* =============================================
+   UCI BLOG DETAIL - UPDATED EDITORIAL DESIGN
+============================================= */
+
+.uci-blog-detail {
+    background: var(--white, #fff);
+    color: var(--black, #010203);
+}
+
+/* Breadcrumb */
+
+.uci-blog-detail .uci-blog-breadcrumb-wrapper {
+    background: #ffffff;
+    border-bottom: 0;
+    padding: 24px 0 0;
+}
+
+.uci-blog-detail .uci-blog-breadcrumb-wrapper > .container {
+    max-width: 924px;
+}
+
+.uci-blog-detail .uci-blog-breadcrumb ol {
+    font-size: 13px;
+    color: #515151;
+}
+
+.uci-blog-detail .uci-blog-breadcrumb a {
+    color: #010203 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+/* Main Article */
+
+.uci-blog-detail .uci-blog-article {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 22px 0 64px;
+}
+
+.uci-blog-detail .uci-blog-article-header {
+    margin-bottom: 24px;
+}
+
+/* Category Label */
+
+.uci-blog-detail .uci-blog-article-header .uci-blog-category {
+    background: var(--accent, #e8b923);
+    color: var(--black, #010203) !important;
+    padding: 5px 12px;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+.uci-blog-detail .uci-blog-article-header .uci-blog-category:hover {
+    opacity: 1;
+    background: #f4d66d;
+    color: #010203 !important;
+}
+
+/* Article Title and Introduction */
+
+.uci-blog-detail .uci-blog-article-title {
+    color: var(--black, #010203);
+    margin: 13px 0 14px;
+    overflow-wrap: break-word;
+}
+
+.uci-blog-detail .uci-blog-article-intro {
+    color: #383838;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+/* Featured Images and Infographics */
+
+.uci-blog-detail .uci-blog-featured-image,
+.uci-blog-detail .uci-blog-infographic {
+    max-width: 820px;
+    margin: 0 auto 30px;
+}
+
+.uci-blog-detail .uci-blog-infographic {
+    margin: 20px auto 32px;
+}
+
+.uci-blog-detail .uci-blog-featured-image img,
+.uci-blog-detail .uci-blog-infographic img {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+/* Image Caption */
+
+.uci-blog-detail .uci-blog-featured-image figcaption,
+.uci-blog-detail .uci-blog-infographic figcaption {
+    text-align: center;
+    color: #555555;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.55;
+    margin-top: 9px;
+}
+
+/* Image Placeholder */
+
+.uci-blog-detail .uci-blog-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 200px;
+    aspect-ratio: 16 / 9;
+    padding: 24px;
+    background: #f3f2ee;
+    border: 1px solid #e4e0d6;
+    color: #4b463b;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.uci-blog-detail .uci-blog-image-placeholder > span {
+    color: #725d16;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.uci-blog-detail .uci-blog-image-placeholder small {
+    font-size: 13px;
+}
+
+/* Article Content */
+
+.uci-blog-detail .uci-blog-article-content {
+    color: #242424;
+    line-height: var(--body-line-height, 1.65);
+    overflow-wrap: break-word;
+}
+
+.uci-blog-detail .uci-blog-article-content p {
+    margin: 0 0 20px;
+}
+
+.uci-blog-detail .uci-blog-article-content h2,
+.uci-blog-detail .uci-blog-article-content h3,
+.uci-blog-detail .uci-blog-article-content h4 {
+    color: var(--black, #010203);
+    overflow-wrap: break-word;
+}
+
+.uci-blog-detail .uci-blog-article-content h2 {
+    margin: 38px 0 16px;
+}
+
+.uci-blog-detail .uci-blog-article-content h3 {
+    margin: 28px 0 14px;
+}
+
+/* Source Hyperlinks */
+
+.uci-blog-detail .uci-blog-article-content a {
+    color: #71550a !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.uci-blog-detail .uci-blog-article-content a:hover {
+    color: #010203 !important;
+}
+
+/* A Question for Your Organisation */
+
+.uci-blog-detail .uci-blog-question {
+    padding: 22px 26px;
+    margin: 32px 0;
+    background: #fff5d7;
+    border-left: 5px solid var(--accent, #e8b923);
+    border-radius: 4px;
+}
+
+.uci-blog-detail .uci-blog-question h3 {
+    margin: 0 0 9px;
+}
+
+.uci-blog-detail .uci-blog-question p {
+    margin: 0;
+}
+
+/* Further Reading */
+
+.uci-blog-detail .uci-blog-further-reading {
+    margin: 32px 0 0;
+}
+
+.uci-blog-detail .uci-blog-further-reading h2 {
+    margin: 0 0 15px;
+}
+
+.uci-blog-detail .uci-blog-further-reading ul {
+    padding-left: 24px;
+    margin-bottom: 0;
+}
+
+.uci-blog-detail .uci-blog-further-reading li {
+    margin-bottom: 10px;
+}
+
+/* Article Footer */
+
+.uci-blog-detail .uci-blog-article-footer {
+    padding-top: 24px;
+    margin-top: 32px;
+    background: transparent;
+    color: inherit;
+}
+
+/* Back to Blog Button */
+
+.uci-blog-detail .uci-blog-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: auto;
+    min-height: 42px;
+    padding: 9px 17px;
+    border: 1px solid var(--accent, #e8b923);
+    border-radius: var(--button-radius, 0);
+    color: var(--black, #010203) !important;
+    background: var(--white, #ffffff);
+    font-weight: 500;
+    text-decoration: none !important;
+    line-height: 1.5;
+}
+
+.uci-blog-detail .uci-blog-back-button:hover {
+    background: var(--accent, #e8b923);
+    color: #010203 !important;
+}
+
+/* Tablet */
+
+@media (max-width: 991px) {
+
+    .uci-blog-detail .uci-blog-article {
+        max-width: 100%;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+    .uci-blog-detail .uci-blog-breadcrumb-wrapper {
+        padding-top: 16px;
+    }
+
+    .uci-blog-detail .uci-blog-article {
+        padding: 18px 0 45px;
+    }
+
+    .uci-blog-detail .uci-blog-article-header {
+        margin-bottom: 20px;
+    }
+
+    .uci-blog-detail .uci-blog-article-intro {
+        font-size: 15px;
+    }
+
+    .uci-blog-detail .uci-blog-featured-image {
+        margin-bottom: 24px;
+    }
+
+    .uci-blog-detail .uci-blog-infographic {
+        margin: 18px 0 24px;
+    }
+
+    .uci-blog-detail .uci-blog-image-placeholder {
+        min-height: 150px;
+        padding: 16px;
+    }
+
+    .uci-blog-detail .uci-blog-question {
+        padding: 17px 18px;
+        margin: 25px 0;
+    }
+
+    .uci-blog-detail .uci-blog-article-footer {
+        margin-top: 24px;
+    }
+
+}

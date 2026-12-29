@@ -1,17 +1,33 @@
 import React from 'react'
-import img from '../../assets/advertisement-pic.jpg'
+import img from '../../assets/company-office-filing-service.png'
+import advisoryBanner from "../../assets/compliance-background.png";
 
 const Corporate = () => {
   return (
     <div>
-      <div className='bg_Corporate py-5'>
+  
+         <section
+    className="background_blog"
+    aria-labelledby="advisory-heading"
+    style={{ backgroundImage: `url(${advisoryBanner})` }}
+>
+    <div className="container blog_slider_head text-center">
+
+        <h1 id="advisory-heading" className="accent">
+            The General Support, Consulting and Advisory Service
+        </h1>
+
+    </div>
+</section>
+ {/*<div className='bg_Corporate py-5'>
         <div className='mx-auto w-75 text-center'>
-          <h2 class="accent font f35 mb-3">Corporate Compliance & Business Consultation Services</h2>
           <p className='text_justify'>United Consulting International Limited offers a comprehensive suite of services aimed at ensuring corporate compliance and providing valuable business consultation. Our commitment is rooted in a vision to protect, educate, and guide businesses towards enduring excellence. Our mission is to deliver unparalleled business consulting services, empowering organizations to achieve strategic excellence, sustainable growth, and lasting success.</p>
         </div>
-      </div>
+      </div>*/}
       <div className='container py-5'>
         <div className='mb-4'>
+                    <p className='text_justify'>United Consulting International Limited offers a comprehensive suite of services aimed at ensuring corporate compliance and providing valuable business consultation. Our commitment is rooted in a vision to protect, educate, and guide businesses towards enduring excellence. Our mission is to deliver unparalleled business consulting services, empowering organizations to achieve strategic excellence, sustainable growth, and lasting success.</p>
+
           <h5 className='accent d-flex gap-2 mb-3'>  <span><b>1</b></span> <span>Corporate Compliance Assessment:</span></h5>
           <ul>
             <li className='mb-2 li_clr'>We conduct thorough assessments to ensure that businesses adhere to regulatory requirements and compliance standards.</li>
@@ -75,11 +91,15 @@ const Corporate = () => {
         <div className='row align-items-center' id='addUci'>
           <h4 className='font  mb-2'>Streamline Your Business Operations with Ease! </h4>
           <h4 className='font  '>Tired of the endless queues and waiting at the Companies Office of Jamaica? We've got your back! </h4>
-          <div className='col-lg-5 mt-4'>
-            <div className='text-center'>
-              <img src={img} className='img-fluid' />
-            </div>
-          </div>
+          <div className='col-lg-5 mt-4 filing-image-col'>
+  <div className='text-center filing-image-wrapper'>
+    <img
+      src={img}
+      className='img-fluid filing-image'
+      alt='Jamaican businesswoman reviewing documents'
+    />
+  </div>
+</div>
           <div className='col-lg-7 mt-4'>
             <div className='card card_shodow1 '>
               <div className='card-body'>

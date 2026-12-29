@@ -1,7 +1,7 @@
 {
   "name": "cybersecurity",
   "version": "0.1.0",
-  "homepage": "/",
+  "homepage": "/v1/",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.11.3",

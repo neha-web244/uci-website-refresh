@@ -80,17 +80,37 @@ const Footer = () => {
                         </div>
                         <div className="col-lg-5 col-md-5 col-xxl-4" >
                             <h3 className='font' >Services</h3>
-                            <ul className="footer-list" >
-                                {/* <li><NavLink><MdOutlineKeyboardDoubleArrowRight className="arrow" />Initial Data-privacy Program Implementaton (IDPI)</NavLink></li>
-                                <li><NavLink><MdOutlineKeyboardDoubleArrowRight className="arrow" />The Outsourced Data Protection Officer Service (ODPO)</NavLink></li>
-                                <li><NavLink><MdOutlineKeyboardDoubleArrowRight className="arrow" /> The General Support, Consulting And Advisory Service (GSCA)</NavLink></li>
-                                <li><NavLink><MdOutlineKeyboardDoubleArrowRight className="arrow" />The Cyber Security & Technical Privacy Services (CSTP)</NavLink></li>
-                                <li><NavLink><MdOutlineKeyboardDoubleArrowRight className="arrow" />Data Privacy Process Re-Engeneering & Alignment (DPRA)</NavLink></li>
-                                <li><NavLink><MdOutlineKeyboardDoubleArrowRight className="arrow" />Organizational & Executive Privacy Training & Development (OPTD)</NavLink></li> */}
-                                 <li onClick={() => { handleClose(); scrollToTop() }}><NavLink to='/services'><MdOutlineKeyboardDoubleArrowRight className="arrow" />Data Privacy Services</NavLink></li>
-                                 <li onClick={() => { handleClose(); scrollToTop() }}><NavLink to='/Corporate-Compliance'><MdOutlineKeyboardDoubleArrowRight className="arrow" />Corporate Compliance & Business Consultation</NavLink></li>
-                                 <li onClick={() => { handleClose(); scrollToTop() }}><NavLink to='/ifrs-services'><MdOutlineKeyboardDoubleArrowRight className="arrow" />Actuarial & IFRS9 Services</NavLink></li>
-                            </ul>
+                           <ul className="footer-list">
+
+    <li onClick={() => { handleClose(); scrollToTop() }}>
+        <NavLink to="/services">
+            <MdOutlineKeyboardDoubleArrowRight className="arrow" />
+            Data Privacy Services
+        </NavLink>
+    </li>
+
+    <li onClick={() => { handleClose(); scrollToTop() }}>
+        <NavLink to="/cpd-certified-workshops">
+            <MdOutlineKeyboardDoubleArrowRight className="arrow" />
+            CPD Certified Workshops
+        </NavLink>
+    </li>
+
+    <li onClick={() => { handleClose(); scrollToTop() }}>
+        <NavLink to="/Corporate-Compliance">
+            <MdOutlineKeyboardDoubleArrowRight className="arrow" />
+            Corporate Compliance & Business Consultation
+        </NavLink>
+    </li>
+
+    <li onClick={() => { handleClose(); scrollToTop() }}>
+        <NavLink to="/uci-actuarial-consulting">
+            <MdOutlineKeyboardDoubleArrowRight className="arrow" />
+            UCI Actuarial Consulting
+        </NavLink>
+    </li>
+
+</ul>
                         </div>
                         
                         {/* <div className="col-lg-4" >

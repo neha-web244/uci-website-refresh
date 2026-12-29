@@ -26,6 +26,8 @@ import OrganisationalServices from "./components/services/OrganisationalServices
 import ProcessServices from "./components/services/ProcessServices";
 import SecurityServices from "./components/services/SecurityServices";
 import ServicePage from "./components/services/ServicePage";
+import CPDCertifiedWorkshops from "./components/CPDWorkshops/CPDCertifiedWorkshops";
+import UCIActuarialConsulting from './components/UCI Actuarial Consulting/UCIActuarialConsulting';
 
 export const route = [
     {
@@ -197,5 +199,16 @@ export const route = [
         path: "/add",
         component: <Add />,
     },
-   
+     {
+        id: 29,
+        name: "CPD Certified Workshops",
+        path: "/cpd-certified-workshops",
+        component: <CPDCertifiedWorkshops />,
+    },
+   {
+    id: 30,
+    name: "UCI Actuarial Consulting",
+    path: "/uci-actuarial-consulting",
+    component: <UCIActuarialConsulting />,
+},
 ]

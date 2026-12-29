@@ -82,17 +82,18 @@ const Navbar = () => {
                                         <li onClick={() => { handleClose(); scrollToTop() }} className='' ><NavLink to='/overview'>Organisational Overview</NavLink></li>
                                         <li className='hide-cls_nav'><NavLink  >Data Privacy Services<IoMdArrowDropdown className='fs10' /></NavLink>
                                             <ul className='sub-menu'  >
-                                                <li onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/services' >INTIAL DATA-PRIVACY PROGRAM IMPLEMENTATION (IDPI)</NavLink></li>
-                                                <li onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/services-officer'>THE OUTSOURCED DATA PROTECTION OFFICER SERVICE (ODPO)</NavLink></li>
-                                                <li onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/services-advisory'> THE GENERAL SUPPORT, CONSULTING AND ADVISORY SERVICE (GSCA)</NavLink></li>
-                                                <li onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/services-process'> DATA PRIVACY PROCESS RE-ENGINEERING & ALIGNMENT (DPRA)</NavLink></li>
-                                                <li onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/services-security'>THE CYBER SECURITY & TECHNICAL PRIVACY SERVICES (CSTP)</NavLink></li>
-                                                <li onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/services-organisational'>ORGANIZATIONAL & EXECUTIVE PRIVACY TRAINING & DEVELOPMENT (OPTD)</NavLink></li>
+                                                <li onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/services' >Intial Data-Privacy Program Implementation (IDPI)</NavLink></li>
+                                                <li onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/services-officer'>The Outsourced Data Protection Officer Service (ODPO)</NavLink></li>
+                                                <li onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/services-advisory'> The General Support, Consulting and Advisory Service (GSCA)</NavLink></li>
+                                                <li onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/services-process'> Data Privacy Process Re-Engineering & Alignment (DPRA)</NavLink></li>
+                                                <li onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/services-security'>The Cyber Security & Technical Privacy Services (CSTP)</NavLink></li>
+                                                <li onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/services-organisational'>Organizational & Executive Privacy Training & Development (OPTD)</NavLink></li>
 
                                             </ul>
                                         </li>
                                         <li className='hide-cls_nav' onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/Corporate-Compliance'>Corporate Compliance & Business Consultation</NavLink></li>
-                                        <li className='hide-cls_nav' onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/ifrs-services'> Actuarial & IFRS9 Services</NavLink></li>
+                                        <li className='hide-cls_nav' onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/cpd-certified-workshops'>CPD Certified Workshops</NavLink></li>
+                                        
                                         {/* <li className='hide-cls_nav'> Actuarial & IFRS Services<IoMdArrowDropdown className='fs10' />
                             <ul className='sub-menu'  >
                                 <li className='li_hover_mobile'>
@@ -137,6 +138,7 @@ const Navbar = () => {
                                                 <li onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/industry-private' > Private Sector Organisations </NavLink></li>
                                             </ul>
                                         </li>
+                                        <li className='hide-cls_nav' onClick={() => { handleClose(); scrollToTop() }} ><NavLink to='/uci-actuarial-consulting'> UCI Actuarial Consulting</NavLink></li>
                                         <li onClick={() => { handleClose(); scrollToTop() }}><NavLink to='/contactUs' >Contact us</NavLink></li>
                                         <li className='d-none pe-0 d-lg-block'>
                                             <span className='bg_light '>

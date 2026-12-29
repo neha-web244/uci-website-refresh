@@ -1,55 +1,375 @@
-import React from 'react'
-import { useLocation } from 'react-router-dom'
-import { Link } from 'react-router-dom'
+import React, { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 
-const BlogDetail = () => {
-    const location = useLocation();
-    console.log(location.pathname, "jjjjjjjjj");
+import {
+  blogPosts,
+  getBlogIndexUrl,
+  getDateLabel,
+  canShowImage,
+  SHOW_DRAFT_IMAGES
+} from "./blogPosts";
+
+import "./Blog.css";
+
+/* Render paragraph text and reference links */
+
+const renderInline = (block) => {
+  if (!Array.isArray(block.parts) || !block.parts.length) {
+    return block.text;
+  }
+
+  return block.parts.map((part, index) => {
+    let content = part.text;
+
+    if (part.bold) content = <strong>{content}</strong>;
+    if (part.italic) content = <em>{content}</em>;
+
+    if (part.href && /^https?:\/\//i.test(part.href)) {
+      content = (
+        <a
+          href={part.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {content}
+        </a>
+      );
+    }
 
     return (
-        <div>
-            <div className='deatil_breadcrumb my-3'>
-                <div className='container'>
-                    <div className="row">
-                        <div className='col'>
-                            <nav aria-label="breadcrumb" className='bg-transparent p-0 nav_breadcrumb'> 
-                                <ol className="breadcrumb align-items-center mb-0">
-                                    <li className="breadcrumb-item "><Link to="/allblog" className='breadcrumb_item'>All Blog</Link></li>
-                                    <li className="breadcrumb-item breadcrumb_item active" aria-current="page">Navigating the Data Privacy Maze: Your Ultimate Guide</li>
-                                </ol>
-                            </nav>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div className='py-3'>
-                <div className='container'>
-                    <div className='row'>
-                        <div className='col'>
-                            <h1 className='f32 mb-3'>Navigating the Data Privacy Maze: Your Ultimate Guide</h1>
-                            <div>
-                                <p>
-                                Welcome to the United Consulting International Limited blog—a space dedicated to unravelling the intricacies of data privacy and helping businesses navigate the ever-evolving landscape of digital security. In our inaugural post, we embark on a journey through the essential aspects of data privacy, shedding light on why it matters now more than ever.
-                                </p>
-                                <p>
-                                In a world driven by data, businesses face a dual challenge: harnessing the power of information for growth while safeguarding the privacy of individuals. With cyber threats becoming more sophisticated, and regulations tightening globally, the need for a robust data privacy strategy is non-negotiable. 
-                                </p>
-                                
-                                <h4>Understanding the Data Privacy Dilemma</h4>
-                                <p>At the heart of our mission is aligning businesses with the Jamaican Data Protection Act, 2020. We dissect the key components of this legislation, providing insights into how organisations can ensure compliance and foster a culture of data responsibility.</p>
-                                <p>Recognising that data privacy isn’t a one-size-fits-all concept, we delve into industry-specific challenges. Whether you're in education, healthcare, finance, non-profit, or hospitality, our tailored solutions are designed to meet your unique needs. Learn how our expertise can be your shield in the data privacy battle.</p>
-                                <p>Beyond the legalities, we explore the human aspect of data privacy. Discover how cultivating a privacy-centric culture within your organization can be a game-changer, earning trust from both clients and employees.</p>
-                                <p>No organisation is immune to data breaches, but being prepared is half the battle won. We unravel the steps to take a proactive stance, from risk assessments to incident response plans, ensuring you're ready to face any challenges that may arise.</p>
-                                <p>As technology advances, so do the challenges in the data privacy realm. Our blog offers a glimpse into the future, highlighting emerging trends and technologies that will shape the data privacy landscape in the years to come.</p>
-                                <p>United Consulting International Limited invites you to embark on this data privacy journey with us. Stay tuned for regular updates, expert insights, and actionable tips to fortify your organisation's data defenses.</p>
-                                <p>Ready to take the first step toward a more secure digital future? Let's navigate the data privacy maze together!</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    )
-}
+      <React.Fragment key={index}>
+        {content}
+      </React.Fragment>
+    );
+  });
+};
 
-export default BlogDetail
+/* Article images and placeholders */
+
+const ArticleFigure = ({
+  src,
+  alt,
+  caption,
+  filename,
+  isInfographic = false,
+  approved = false
+}) => {
+  const [failed, setFailed] = useState(false);
+
+  const showImage = Boolean(
+    src && !failed && (approved || SHOW_DRAFT_IMAGES)
+  );
+
+  if (!showImage && !SHOW_DRAFT_IMAGES) return null;
+
+  return (
+    <figure
+      className={
+        isInfographic
+          ? "uci-blog-infographic"
+          : "uci-blog-featured-image"
+      }
+    >
+      {showImage ? (
+        <img
+          src={src}
+          alt={alt || ""}
+          loading={isInfographic ? "lazy" : "eager"}
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <div
+          className="uci-blog-image-placeholder"
+          role="img"
+          aria-label={alt || "Article image pending"}
+        >
+          <span>
+            {isInfographic ? "Infographic" : "Article image"}
+          </span>
+
+          <small>
+            Image pending
+            {filename ? `: ${filename}` : ""}
+          </small>
+        </div>
+      )}
+
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+};
+
+/* Dynamic content blocks */
+
+const ArticleBlock = ({ block }) => {
+  switch (block.type) {
+    case "h2":
+      return <h2>{renderInline(block)}</h2>;
+
+    case "h3":
+      return <h3>{renderInline(block)}</h3>;
+
+    case "h4":
+      return <h4>{renderInline(block)}</h4>;
+
+    case "ul":
+      return (
+        <ul>
+          {(block.items || []).map((item, i) => (
+            <li key={i}>
+              {typeof item === "string"
+                ? item
+                : renderInline(item)}
+            </li>
+          ))}
+        </ul>
+      );
+
+    case "ol":
+      return (
+        <ol>
+          {(block.items || []).map((item, i) => (
+            <li key={i}>
+              {typeof item === "string"
+                ? item
+                : renderInline(item)}
+            </li>
+          ))}
+        </ol>
+      );
+
+    case "quote":
+      return (
+        <blockquote>
+          {renderInline(block)}
+        </blockquote>
+      );
+
+    case "image":
+      return (
+        <ArticleFigure
+          key={`${block.src || "pending"}-${block.filename}`}
+          src={block.src}
+          alt={block.alt}
+          caption={block.caption}
+          filename={block.filename}
+          approved={Boolean(block.approved)}
+          isInfographic
+        />
+      );
+
+    case "callout":
+      return (
+        <aside className="uci-blog-question">
+          <h3>{block.title}</h3>
+          <p>{block.text}</p>
+        </aside>
+      );
+
+    case "reading":
+      return (
+        <div className="uci-blog-further-reading">
+          <h2>{block.title || "Further reading"}</h2>
+
+          <ul>
+            {(block.items || []).map((item, i) => (
+              <li key={i}>
+                {item.href && /^https?:\/\//i.test(item.href) ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {item.text}
+                  </a>
+                ) : (
+                  item.text
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+
+    default:
+      return <p>{renderInline(block)}</p>;
+  }
+};
+
+/* Main Blog Detail Page */
+
+const BlogDetail = () => {
+  const location = useLocation();
+
+  const params = new URLSearchParams(location.search);
+  const slug = params.get("post");
+  const activeCategory = params.get("category");
+
+  const post = blogPosts.find(
+    (article) => article.slug === slug
+  );
+
+  const dateLabel = post ? getDateLabel(post) : null;
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+
+    document.title = post
+      ? `${post.title} | United Consulting International`
+      : "Article Not Found | UCI";
+  }, [post]);
+
+  /* Article Not Found */
+
+  if (!post) {
+    return (
+      <main className="uci-blog-detail">
+        <div className="container uci-blog-empty">
+
+          <h1>Article Not Found</h1>
+
+          <p>
+            The article you are looking for is unavailable.
+          </p>
+
+          <Link
+            to="/allblog"
+            className="uci-blog-back-button"
+          >
+            Back to Blog
+          </Link>
+
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="uci-blog-detail">
+
+      {/* Breadcrumb */}
+
+      <div className="uci-blog-breadcrumb-wrapper">
+        <div className="container">
+
+          <nav
+            className="uci-blog-breadcrumb"
+            aria-label="Breadcrumb"
+          >
+            <ol>
+              <li>
+                <Link to={getBlogIndexUrl(activeCategory)}>
+                  Blog
+                </Link>
+              </li>
+
+              <li aria-hidden="true">/</li>
+
+              <li aria-current="page">
+                {post.title}
+              </li>
+            </ol>
+          </nav>
+
+        </div>
+      </div>
+
+      {/* Main Article */}
+
+      <div className="container">
+
+        <article className="uci-blog-article">
+
+          <header className="uci-blog-article-header">
+
+            <div className="uci-blog-categories">
+
+              {post.categories.map((category) => (
+                <Link
+                  key={category}
+                  to={getBlogIndexUrl(category)}
+                  className="uci-blog-category"
+                >
+                  {category}
+                </Link>
+              ))}
+
+            </div>
+
+            <h1 className="uci-blog-article-title">
+              {post.title}
+            </h1>
+
+            {dateLabel && (
+              <time
+                className="uci-blog-date"
+                dateTime={post.date || undefined}
+              >
+                {dateLabel}
+              </time>
+            )}
+
+            {post.intro && (
+              <p className="uci-blog-article-intro">
+                {post.intro}
+              </p>
+            )}
+
+          </header>
+
+          {/* Featured Image */}
+
+          {(canShowImage(post) || SHOW_DRAFT_IMAGES) && (
+            <ArticleFigure
+              key={`${post.slug}-${post.image || "pending"}`}
+              src={post.image}
+              alt={post.imageAlt}
+              caption={post.imageCaption}
+              approved={post.imageApproved}
+            />
+          )}
+
+          {/* Complete Article Content */}
+
+          <div className="uci-blog-article-content">
+
+            {post.body?.length > 0 ? (
+              post.body.map((block, index) => (
+                <ArticleBlock
+                  key={`${post.slug}-${index}`}
+                  block={block}
+                />
+              ))
+            ) : (
+              <p className="uci-blog-content-pending">
+                Article content is currently being
+                prepared for publication.
+              </p>
+            )}
+
+          </div>
+
+          {/* Back Button */}
+
+          <footer className="uci-blog-article-footer">
+
+            <Link
+              to={getBlogIndexUrl(activeCategory)}
+              className="uci-blog-back-button"
+            >
+              <span aria-hidden="true">←</span>
+              Back to Blog
+            </Link>
+
+          </footer>
+
+        </article>
+
+      </div>
+
+    </main>
+  );
+};
+
+export default BlogDetail;

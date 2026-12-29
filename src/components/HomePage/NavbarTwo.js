@@ -30,41 +30,46 @@ const NavbarTwo = () => {
                                                
                                                 <div className="col-md-6 col-lg-3 mb-3 mb-lg-0">
                                                     <div className="list-group list-group-flush">
-                                                        <Link to='/services' className="list-group-item list_mega_item list-group-item-action" >INTIAL DATA-PRIVACY PROGRAM IMPLEMENTATION (IDPI)</Link>
+                                                        <Link to='/services' className="list-group-item list_mega_item list-group-item-action" >Intial Data-Privacy Program Implementation (IDPI)</Link>
                                                     </div>
                                                 </div>
                                                 <div className="col-md-6 col-lg-3 mb-3 mb-lg-0">
                                                     <div className="list-group list-group-flush">
-                                                        <Link to='/services-officer' className="list-group-item list_mega_item list-group-item-action" >THE OUTSOURCED DATA PROTECTION OFFICER SERVICE (ODPO)</Link>
+                                                        <Link to='/services-officer' className="list-group-item list_mega_item list-group-item-action" >The Outsourced Data Protection Officer Service (ODPO)</Link>
 
                                                     </div>
                                                 </div>
                                                 <div className="col-md-6 col-lg-3 mb-3 mb-md-0">
                                                     <div className="list-group list-group-flush">
-                                                        <Link to='/services-advisory' className="list-group-item list_mega_item list-group-item-action" >THE GENERAL SUPPORT, CONSULTING AND ADVISORY SERVICE (GSCA)</Link>
+                                                        <Link to='/services-advisory' className="list-group-item list_mega_item list-group-item-action" >The General Support, Consulting and Advisory Service (GSCA)</Link>
 
                                                     </div>
                                                 </div>
                                                 <div className="col-md-6 col-lg-3">
                                                     <div className="list-group list-group-flush">
-                                                        <Link to='/services-process' className="list-group-item list_mega_item list-group-item-action" >DATA PRIVACY PROCESS RE-ENGINEERING & ALIGNMENT (DPRA)</Link>
+                                                        <Link to='/services-process' className="list-group-item list_mega_item list-group-item-action" >Data Privacy Process Re-Engineering & Alignment (DPRA)</Link>
 
                                                     </div>
                                                 </div>
                                                 <div className="col-md-6 col-lg-3 mb-3 mb-md-0">
                                                     <div class="list-group list-group-flush">
-                                                        <Link to='/services-security' className="list-group-item list_mega_item list-group-item-action" >THE CYBER SECURITY & TECHNICAL PRIVACY SERVICES (CSTP)</Link>
+                                                        <Link to='/services-security' className="list-group-item list_mega_item list-group-item-action" >The Cyber Security & Technical Privacy Services (CSTP)</Link>
                                                     </div>
                                                 </div>
                                                 <div className="col-md-6 col-lg-3 mb-3 mb-md-0">
                                                     <div className="list-group list-group-flush">
-                                                        <Link to='/services-organisational' className="list-group-item list_mega_item list-group-item-action" >ORGANIZATIONAL & EXECUTIVE PRIVACY TRAINING & DEVELOPMENT (OPTD)</Link>
+                                                        <Link to='/services-organisational' className="list-group-item list_mega_item list-group-item-action" >Organizational & Executive Privacy Training & Development (OPTD)</Link>
                                                     </div>
                                                 </div>
                                                
                                             </div>
                                         </div>
                                     </div>
+                                </li>
+                                <li className="nav-item ">
+                                <Link to='/cpd-certified-workshops' className="nav-link  mega_a">
+                                CPD Certified Workshops
+                                    </Link>
                                 </li>
                                 <li className="nav-item ">
                                     <Link to='/Corporate-Compliance' className="nav-link  mega_a">
@@ -97,11 +102,11 @@ const NavbarTwo = () => {
                                         </div>
                                     </div> */}
                                 </li>
-                                <li className="nav-item ">
+                                {/*<li className="nav-item ">
                                 <Link to='/ifrs-services' className="nav-link  mega_a">
                                 Actuarial & IFRS9 Services
                                     </Link>
-                                </li>
+                                </li>*/}
                                 {/* <li className="nav-item dropdown dropdown-hover position-static">
                                     <Link className="nav-link dropdown-toggle mega_a" id="navbarDropdown" role="button"
                                         data-mdb-toggle="dropdown" aria-expanded="false">
@@ -161,7 +166,7 @@ const NavbarTwo = () => {
 
                                         <div className="container">
                                             <div className="row my-4">
-                                                <h5 className='mega_heading mb-4 ps-4'>Industries</h5>
+                                                {/*<h5 className='mega_heading mb-4 ps-4'>Industries</h5>*/}
                                                 <div className="col-md-6 col-lg-3 mb-3 mb-lg-0">
                                                     <div className="list-group list-group-flush">
                                                         <Link to='/industry' className="list-group-item list_mega_item list-group-item-action" >Education Industry </Link>
@@ -203,6 +208,11 @@ const NavbarTwo = () => {
                                             </div>
                                         </div>
                                     </div>
+                                </li>
+                                <li className="nav-item ">
+                                <Link to='/uci-actuarial-consulting' className="nav-link  mega_a">
+                                UCI Actuarial Consulting
+                                    </Link>
                                 </li>
                             </ul>
                         </div>

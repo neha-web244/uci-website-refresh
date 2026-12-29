@@ -3,7 +3,7 @@ import OtherService from './OtherService';
 import DataProcessed from './DataProcessed';
 import ServicePackage from './ServicePackage';
 import { Link } from 'react-router-dom';
-
+import advisoryBanner from "../../assets/data-privacy-background.png";
 const ServicePage = () => {
     const [show, setShow] = useState(false);
     const handleClose = () => {
@@ -25,10 +25,20 @@ const ServicePage = () => {
                     </div>
                 </div>
             </div> */}
+             <section
+    className="background_blog"
+    aria-labelledby="advisory-heading"
+    style={{ backgroundImage: `url(${advisoryBanner})` }}
+>
+    <div className="container blog_slider_head text-center">
 
-            <div className="background-service-home">
-                <h1 className="text-center container-xxl mb-0 f4rem service_slider_head">Initial Data Privacy Programme Implementation</h1>
-            </div>
+        <h1 id="advisory-heading" className="accent">
+            Initial Data Privacy Programme Implementation
+        </h1>
+
+    </div>
+</section>
+            
             <div className='container py-5'>
                 <div className="row">
                     <div className="col-md-8 mb-4">
