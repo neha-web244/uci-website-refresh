@@ -22,4 +22,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-uci-build-29-dec.zip
+# Ignore all ZIP files
+*.zip
+
