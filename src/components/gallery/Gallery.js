@@ -46,7 +46,7 @@ import newsletter202611 from "./newsletter/2026-11.png";
 
 // Private staging website ke liye true kar sakti hain.
 // Live website par false rakhein.
-const FORCE_STAGING_PREVIEW = false;
+const FORCE_STAGING_PREVIEW = true;
 
 const isLocalHost =
   typeof window !== "undefined" &&
@@ -103,7 +103,7 @@ const makePost = (
 ),
   caption: caption.trim().split("\n"),
   instagramUrl: "",
-  approved: false,
+  approved: true,
   needsCaptionReview: false,
   ...extra,
 });

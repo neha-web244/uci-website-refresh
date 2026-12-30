@@ -8,7 +8,7 @@ const workshops = [
     duration: 7,
     cpd: 5,
     description: '',
-    registrationUrl: ''
+    registrationUrl: 'https://zcal.co/uciconsults'
   },
   {
     id: 'data-protection-work',
@@ -16,7 +16,7 @@ const workshops = [
     duration: 2,
     cpd: 2,
     description: '',
-    registrationUrl: ''
+    registrationUrl: 'https://zcal.co/uciconsults'
   },
   {
     id: 'ai-governance-action',
@@ -24,7 +24,7 @@ const workshops = [
     duration: 2,
     cpd: 2,
     description: '',
-    registrationUrl: ''
+    registrationUrl: 'https://zcal.co/uciconsults'
   }
 ];
 

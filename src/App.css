@@ -493,12 +493,12 @@ button {
   flex-direction: column;
   justify-content: center;
   /* align-items: flex-start; */
-  font-size: 4rem;
+  font-size: 3rem;
   color: var(--accent);
 }
 
 .line_height_about {
-  line-height: 65px;
+  line-height: 55px;
 }
 
 .flex-start {

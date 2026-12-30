@@ -10,7 +10,7 @@ import Swal from 'sweetalert2';
 import axios from 'axios';
 
 // Add approved UCI Zcal consultation URL here.
-const CONSULTATION_BOOKING_URL = '';
+const CONSULTATION_BOOKING_URL = 'https://zcal.co/uciconsults';
 
 const MAIL_API =
     'https://development81.shrinkcom.com/smtp_mailsss/send-mail-uci.php';
